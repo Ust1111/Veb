@@ -1,0 +1,158 @@
+/* src/pages/Pages.css */
+.page-container {
+    text-align: center;
+    padding: 50px 20px;
+    color: white;
+}
+
+.page-container h2 {
+    color: #ffa200;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.page-container p {
+    font-size: 18px;
+    color: #ddd;
+}
+/* Стили для страницы оплаты */
+.checkout-items {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 16px;
+    margin: 20px auto;
+    max-width: 500px;
+    text-align: left;
+}
+
+.checkout-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #ffa200;
+    color: white;
+}
+
+.checkout-total {
+    margin-top: 15px;
+    padding-top: 10px;
+    font-size: 18px;
+    text-align: right;
+    color: #ffa200;
+}
+
+.checkout-form {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.checkout-form h3 {
+    color: #ffa200;
+    margin-bottom: 15px;
+}
+
+.checkout-form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ffa200;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    box-sizing: border-box;
+}
+
+.checkout-form input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.checkout-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.confirm-btn {
+    flex: 1;
+    padding: 12px;
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.back-btn {
+    flex: 1;
+    padding: 12px;
+    background: #666;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.back-to-shop {
+    padding: 12px 24px;
+    background: #ffa200;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.confirm-btn:hover, .back-btn:hover, .back-to-shop:hover {
+    transform: scale(1.02);
+}
+/* Планшеты */
+@media (max-width: 1024px) {
+    .page-container {
+        padding: 40px 20px;
+    }
+    
+    .page-container h2 {
+        font-size: 30px;
+    }
+    
+    .checkout-items, .checkout-form {
+        max-width: 90%;
+    }
+}
+
+/* Телефоны */
+@media (max-width: 768px) {
+    .page-container {
+        padding: 30px 15px;
+    }
+    
+    .page-container h2 {
+        font-size: 24px;
+    }
+    
+    .page-container p {
+        font-size: 14px;
+    }
+    
+    .checkout-item {
+        font-size: 12px;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    
+    .checkout-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .checkout-form input {
+        padding: 10px;
+        font-size: 14px;
+    }
+}

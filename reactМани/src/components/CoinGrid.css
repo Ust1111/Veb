@@ -1,0 +1,51 @@
+/* src/components/CoinGrid.css */
+.coin-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.coin-cell {
+    text-align: center;
+    position: relative;  
+}
+
+.coin-title {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #ffd700;
+    text-align: center;
+}
+
+.no-coins {
+    text-align: center;
+    color: #ffd700;
+    padding: 40px;
+}
+
+/* Планшеты (3 монеты в ряд) */
+@media (max-width: 1024px) {
+    .coin-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    .coin-title {
+        font-size: 12px;
+    }
+}
+
+/* Телефоны (2 монеты в ряд) */
+@media (max-width: 768px) {
+    .coin-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 10px;
+    }
+    
+    .coin-title {
+        font-size: 11px;
+    }
+}

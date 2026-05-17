@@ -1,0 +1,252 @@
+.coin-container {
+    width: 150px;
+    height: 150px;
+    cursor: url('/мариоКурс.png') 4 1, auto;
+    margin: 0 auto;
+    perspective: 1000px;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+.coin {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.coin-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0%;
+    transition: transform 0.2s;
+}
+
+.coin.spin .coin-image {
+    animation: coinSpin 0.5s ease-out forwards;
+}
+
+@keyframes coinSpin {
+    0% {
+        transform: rotateY(0deg) scale(1);
+    }
+    50% {
+        transform: rotateY(180deg) scale(1.3);
+    }
+    100% {
+        transform: rotateY(360deg) scale(1);
+    }
+}
+
+.coin-container:hover .coin-image {
+    transform: scale(1.05);
+}
+
+.coin-buttons {
+    position: absolute;
+    bottom: 25px;
+    right: 50px;
+}
+
+.cart-icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a7a528, #7e6b1e);
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-icon-btn:hover:not(:disabled) {
+    transform: scale(1.1);
+    background: linear-gradient(135deg, #cec934, #a7a328);
+}
+
+.cart-icon-btn:disabled {
+    background: #666;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+
+/* ОВЕРЛЕЙ ДЛЯ ЗАКРЫТИЯ */
+.details-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 998;
+    cursor: url('/мариоКурс.png') 4 1, auto;
+}
+
+/* ПАНЕЛЬ С ХАРАКТЕРИСТИКАМИ */
+.coin-details-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 90vw; 
+    width: auto;      
+    min-width: 320px; 
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 16px;
+    padding: 25px;
+    color: #ffd700;
+    border: 1px solid #ffd700;
+    z-index: 1002;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.coin-details-panel.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.coin-details-panel h3 {
+    margin: 0 0 15px 0;
+    text-align: center;
+    font-size: 22px;
+    border-bottom: 1px solid #ffd700;
+    padding-bottom: 10px;
+}
+
+.coin-details-panel p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.coin-details-panel p strong {
+    color: #ffd700;
+    width: 80px;
+    display: inline-block;
+}
+
+.coin-details-rating {
+    margin: 15px 0;
+    text-align: left;
+    font-size: 16px;
+    color: #ffc107;
+}
+
+.add-to-cart-from-details {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #a76528, #7e501e);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.add-to-cart-from-details:hover:not(:disabled) {
+    transform: scale(1.02);
+}
+
+.add-to-cart-from-details:disabled {
+    background: #666;
+    cursor: not-allowed;
+}
+
+/* СТИЛИ ДЛЯ КОНТЕЙНЕРА С КАРТИНКОЙ И ТЕКСТОМ */
+.details-content {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.details-image {
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    margin-right: 50px; 
+}
+
+.details-image img {
+    width: 150%;
+    height: 150%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.details-info h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    text-align: left;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.details-info p {
+    margin: 5px 0;
+    font-size: 12px;
+    text-align: left;
+}
+
+/* Планшеты */
+@media (max-width: 1024px) {
+    .coin-container {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .coin-details-panel {
+        width: 90%;
+        max-width: 350px;
+        padding: 20px;
+    }
+}
+
+/* Телефоны */
+@media (max-width: 768px) {
+    .coin-container {
+        width: 110px;
+        height: 110px;
+    }
+    .coin-details-panel {
+        width: 95%;
+        max-width: 300px;
+        padding: 15px;
+    }
+    
+    .details-content {
+        flex-direction: column;
+        align-items: center;
+        
+    }
+    
+    .details-image {
+        margin-bottom: 40px;
+        
+    }
+    
+    .details-info p {
+        font-size: 11px;
+    }
+    
+    .details-info h3 {
+        font-size: 16px;
+    }
+    
+    .cart-icon-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 16px;
+    }
+}
+
