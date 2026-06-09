@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { COINS_DATA } from './data/coinsData';
 import CoinGrid from './components/CoinGrid';
 import AnimatedBackground from './components/AnimatedBackground';
@@ -11,6 +11,7 @@ import NavMenu from './components/NavMenu';
 import { getCurrentUser, logout } from './services/authService';
 import CheckoutPage from './pages/CheckoutPage';
 import Footer from './components/Footer';
+import AdminPage from './pages/AdminPage';
 import './App.css';
 
 import AboutPage from './pages/AboutPage';
@@ -28,12 +29,17 @@ function MainApp() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [user, setUser] = useState(null);
   const [showLoginPage, setShowLoginPage] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   
   useEffect(() => {
     const checkAuth = async () => {
       const currentUser = await getCurrentUser();
       if (currentUser) {
         setUser(currentUser);
+        // Проверка на админа (по email)
+        if (currentUser.email === 'u@example.com') {
+          setIsAdmin(true);
+        }
       }
     };
     checkAuth();
@@ -43,14 +49,32 @@ function MainApp() {
     localStorage.setItem('cart', JSON.stringify(cartItems));
   }, [cartItems]);
 
+  // Восстанавливаем остатки из localStorage при загрузке
+  useEffect(() => {
+    const savedStock = localStorage.getItem('coinsStock');
+    if (savedStock) {
+      const stockMap = JSON.parse(savedStock);
+      COINS_DATA.all.forEach(coin => {
+        if (stockMap[coin.id] !== undefined) {
+          coin.stock = stockMap[coin.id];
+          coin.isAvailable = coin.stock > 0;
+        }
+      });
+    }
+  }, []);
+
   const handleLoginSuccess = (userData) => {
     setUser(userData);
+    if (userData.email === 'u@example.com') {
+      setIsAdmin(true);
+    }
     setShowLoginPage(false);
   };
 
   const handleLogout = () => {
     logout();
     setUser(null);
+    setIsAdmin(false);
   };
 
   const addToCart = (coin) => {
@@ -89,6 +113,42 @@ function MainApp() {
     setCartItems([]);
   };
 
+  // Обновление остатков после заказа
+  const updateStockAfterOrder = () => {
+    cartItems.forEach(cartItem => {
+      const coin = COINS_DATA.all.find(c => c.id === cartItem.id);
+      if (coin) {
+        coin.stock -= cartItem.quantity;
+        if (coin.stock <= 0) {
+          coin.isAvailable = false;
+        }
+      }
+    });
+    
+    const stockMap = {};
+    COINS_DATA.all.forEach(coin => {
+      stockMap[coin.id] = coin.stock;
+    });
+    localStorage.setItem('coinsStock', JSON.stringify(stockMap));
+    clearCart();
+  };
+
+  // Функция пополнения стока (для админа)
+  const restockCoin = (coinId, amount) => {
+    const coin = COINS_DATA.all.find(c => c.id === coinId);
+    if (coin) {
+      coin.stock += amount;
+      if (coin.stock > 0) {
+        coin.isAvailable = true;
+      }
+      const stockMap = {};
+      COINS_DATA.all.forEach(c => {
+        stockMap[c.id] = c.stock;
+      });
+      localStorage.setItem('coinsStock', JSON.stringify(stockMap));
+    }
+  };
+
   const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   if (showLoginPage) {
@@ -116,7 +176,7 @@ function MainApp() {
           <CartButton totalItems={totalItems} onClick={() => setIsCartOpen(true)} />
         </div>
         
-        <NavMenu />
+        <NavMenu isAdmin={isAdmin} />
         
         <Routes>
           <Route path="/" element={<CoinGrid coins={COINS_DATA.all} onAddToCart={addToCart} cartItems={cartItems} />} />
@@ -130,8 +190,12 @@ function MainApp() {
             <CheckoutPage 
               cartItems={cartItems} 
               totalPrice={cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0)}
-              onClearCart={clearCart}
+              onUpdateStock={updateStockAfterOrder}
+              user={user}
             />
+          } />
+          <Route path="/admin" element={
+            isAdmin ? <AdminPage coins={COINS_DATA.all} onRestock={restockCoin} /> : <Navigate to="/" />
           } />
         </Routes>
       </div>

@@ -1,0 +1,79 @@
+
+
+.address-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+    text-align: left;  /* ← текст слева */
+}
+
+.address-card, .metro-info, .transport-info {
+    background: rgba(30, 20, 15, 0.85);  /* ← темнее, чем было */
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #ffa200;
+    text-align: left;
+}
+
+.address-card h3, .metro-info h3, .transport-info h3 {
+    color: #ffa200;
+    margin-bottom: 15px;
+    font-size: 20px;
+    text-align: left;
+}
+
+.address-card p, .metro-info li, .transport-info p {
+    color: #e0c8a0;  /* ← светлый, но не белый */
+    line-height: 1.6;
+    text-align: left;
+}
+
+.metro-info ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.metro-info li {
+    margin: 10px 0;
+    color: #e0c8a0;
+    text-align: left;
+}
+
+.contact-info {
+    background: rgba(30, 20, 15, 0.85);  /* ← темнее */
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #ffa200;
+    margin-top: 30px;
+    text-align: left;  /* ← текст слева */
+}
+
+.contact-info h3 {
+    text-align: left;
+    color: #ffa200;
+    margin-bottom: 15px;
+}
+
+.contact-info p {
+    color: #e0c8a0;
+    margin: 8px 0;
+    text-align: left;
+}
+
+@media (max-width: 768px) {
+    .address-info {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .address-card h3, .metro-info h3, .transport-info h3 {
+        font-size: 18px;
+    }
+    
+    .address-card p, .metro-info li, .transport-info p {
+        font-size: 14px;
+    }
+}

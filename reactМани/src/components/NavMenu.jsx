@@ -1,8 +1,7 @@
-// src/components/NavMenu.jsx
 import { useNavigate, useLocation } from 'react-router-dom';
 import './NavMenu.css';
 
-function NavMenu() {
+function NavMenu({ isAdmin }) {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -15,6 +14,10 @@ function NavMenu() {
     { id: '/honor-board', name: 'Доска почёта' },
     { id: '/game', name: 'Игра' }
   ];
+
+  if (isAdmin) {
+    sections.push({ id: '/admin', name: 'Админ' });
+  }
 
   const handleClick = (path) => {
     navigate(path);

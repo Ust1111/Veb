@@ -1,0 +1,90 @@
+/* src/pages/AdminPage.css */
+.admin-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.admin-page h2 {
+    color: #ffa200;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.admin-subtitle {
+    text-align: center;
+    color: #ddd;
+    margin-bottom: 30px;
+}
+
+.admin-coins-list {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #ffa200;
+}
+
+.admin-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    background: rgba(255, 162, 0, 0.2);
+    padding: 15px;
+    font-weight: bold;
+    color: #ffa200;
+    border-bottom: 1px solid #ffa200;
+}
+
+.admin-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    padding: 12px 15px;
+    color: #e0c8a0;
+    border-bottom: 1px solid rgba(255, 162, 0, 0.2);
+    align-items: center;
+}
+
+.coin-stock {
+    font-weight: bold;
+}
+
+.coin-stock.zero {
+    color: #ff6b6b;
+}
+
+.restock-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.restock-form input {
+    width: 70px;
+    padding: 6px;
+    border: 1px solid #ffa200;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-align: center;
+}
+
+.restock-form button {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.restock-admin-btn {
+    padding: 6px 16px;
+    background: #28a745;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+.restock-admin-btn:hover {
+    background: #218838;
+}
